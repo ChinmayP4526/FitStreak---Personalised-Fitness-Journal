@@ -8,6 +8,7 @@ const connectToMongo = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const dailyLogRoutes = require("./routes/dailyLogRoutes");
+const habitRoutes = require("./routes/habitRoutes");
 
 
 const app = express();
@@ -34,6 +35,8 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 // Daily activity routes
 app.use("/api/daily-logs", dailyLogRoutes);
+// Habit management
+app.use("/api/habits", habitRoutes);
 
 // Start server after database connection
 const PORT = process.env.PORT || 5000;
