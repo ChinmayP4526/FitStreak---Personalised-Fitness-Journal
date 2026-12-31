@@ -11,6 +11,7 @@ const dailyLogRoutes = require("./routes/dailyLogRoutes");
 const habitRoutes = require("./routes/habitRoutes");
 const calendarRoutes = require("./routes/calenderRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
+const competitionRoutes = require("./routes/competitionRoutes");
 
 
 const app = express();
@@ -38,7 +39,7 @@ app.use("/api/daily-logs", dailyLogRoutes);
 app.use("/api/habits", habitRoutes);
 app.use("/api/calendar", calendarRoutes);
 app.use("/api/analytics", analyticsRoutes);
-
+app.use("/api/competition", competitionRoutes);
 
 // Start server after database connection
 const PORT = process.env.PORT || 5000;
