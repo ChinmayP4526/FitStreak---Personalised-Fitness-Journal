@@ -7,13 +7,13 @@ const { body } = require("express-validator");
 
 const fetchUser = require("../middleware/fetchUser");
 
+
 const {
     createUser,
     loginUser,
-    getUser
+    getUser,
+    updateGymSchedule
 } = require("../controllers/authController");
-
-
 // SIGNUP
 router.post(
     "/signup",
@@ -62,6 +62,13 @@ router.get(
     "/me",
     fetchUser,
     getUser
+);
+
+
+router.put(
+    "/gym-schedule",
+    fetchUser,
+    updateGymSchedule
 );
 
 

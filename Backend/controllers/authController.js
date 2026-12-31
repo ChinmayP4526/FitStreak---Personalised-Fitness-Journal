@@ -210,3 +210,72 @@ exports.getUser = async (req, res) => {
     }
 
 };
+
+
+// UPDATE GYM SCHEDULE
+exports.updateGymSchedule = async (req, res) => {
+
+    try {
+
+        const { days } = req.body;
+
+        if (!Array.isArray(days)) {
+            return res.status(400).json({
+                success: false,
+                error: "Gym days must be an array"
+            });
+        }
+
+        if (
+            days.some(day =>
+                !Number.isInteger(day) ||
+                day < 0 ||
+                day > 6
+            ) ||
+            new Set(days).size !== days.length
+        ) {
+            return res.status(400).json({
+                success: false,
+                error: "Gym days must contain unique values from 0 to 6"
+            });
+        }
+
+        const user = await User.findByIdAndUpdate(
+            req.user.id,
+            {
+                $set: {
+                    "gymSchedule.days": days
+                }
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        ).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                error: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Gym schedule updated successfully",
+            gymSchedule: user.gymSchedule
+        });
+
+    } catch (error) {
+
+        console.error("Gym Schedule Error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            error: "Unable to update gym schedule"
+        });
+
+    }
+
+};
+

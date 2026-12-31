@@ -59,7 +59,10 @@ const DailyLogSchema = new Schema({
       min: 0,
     },
   },
-
+  nutritionUpdatedAt: {
+    type: Date,
+    default: null,
+  },
   nutrition: {
     waterIntake: {
       type: Number,
