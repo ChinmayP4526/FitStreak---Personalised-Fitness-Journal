@@ -155,3 +155,38 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ==========================================
+# FITSTREAK PROJECT SPECIFIC
+# ==========================================
+
+# Frontend - React + Vite
+Frontend/FitStreak/node_modules/
+Frontend/FitStreak/dist/
+Frontend/FitStreak/.vite/
+
+# Backend
+backend/node_modules/
+backend/coverage/
+
+# Environment variables - all project folders
+.env
+.env.*
+!.env.example
+
+# Uploaded files - local development only
+backend/uploads/
+uploads/
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Deployment
+.vercel/
+.netlify/
+
+# Temporary files
+*.tmp
+*.temp
