@@ -7,6 +7,8 @@ const cors = require("cors");
 const connectToMongo = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
+const dailyLogRoutes = require("./routes/dailyLogRoutes");
+
 
 const app = express();
 
@@ -30,7 +32,8 @@ app.get("/", (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
-
+// Daily activity routes
+app.use("/api/daily-logs", dailyLogRoutes);
 
 // Start server after database connection
 const PORT = process.env.PORT || 5000;
