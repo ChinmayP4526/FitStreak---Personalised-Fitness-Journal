@@ -10,6 +10,7 @@ const authRoutes = require("./routes/authRoutes");
 const dailyLogRoutes = require("./routes/dailyLogRoutes");
 const habitRoutes = require("./routes/habitRoutes");
 const calendarRoutes = require("./routes/calenderRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 
 
 const app = express();
@@ -32,13 +33,12 @@ app.get("/", (req, res) => {
 });
 
 
-// Authentication routes
 app.use("/api/auth", authRoutes);
-// Daily activity routes
 app.use("/api/daily-logs", dailyLogRoutes);
-// Habit management
 app.use("/api/habits", habitRoutes);
 app.use("/api/calendar", calendarRoutes);
+app.use("/api/analytics", analyticsRoutes);
+
 
 // Start server after database connection
 const PORT = process.env.PORT || 5000;
